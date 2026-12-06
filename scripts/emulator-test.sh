@@ -33,6 +33,7 @@ size() { sh wm size | grep -o '[0-9]*x[0-9]*' | tail -1; }
 swipe_up() { local wh w h; wh=$(size); w=${wh%x*}; h=${wh#*x}; adb shell input swipe $((w / 2)) $((h * 7 / 10)) $((w / 2)) $((h * 3 / 10)) 300; }
 swipe_down() { local wh w h; wh=$(size); w=${wh%x*}; h=${wh#*x}; adb shell input swipe $((w / 2)) $((h * 3 / 10)) $((w / 2)) $((h * 8 / 10)) 200; }
 top() { for _ in 1 2 3 4 5 6; do swipe_down; done; sleep 1; }
+keyboard_away() { sh dumpsys input_method | grep -q 'mInputShown=true' && { sh input keyevent KEYCODE_BACK; sleep 1; }; return 0; }
 # Taps the first view whose attribute $1 (text or content-desc) fully matches extended regex $2.
 # Scrolls down to look for it, up to 8 times. Returns 1 if not found.
 tap() {
@@ -44,14 +45,13 @@ tap() {
       read -r x1 y1 x2 y2 < <(tr -s '[],' ' ' <<<"$b")
       adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2)); return 0
     fi
-    swipe_up
+    keyboard_away; swipe_up
   done
   return 1
 }
 tap_text() { tap text "$1"; }
 # Looks for extended regex $1 on screen, scrolling down up to 6 times. Leaves the last dump in XML.
-find() { for _ in 1 2 3 4 5 6 7; do XML=$(ui 1); has "$XML" "$1" && return 0; swipe_up; done; return 1; }
-keyboard_away() { sh dumpsys input_method | grep -q 'mInputShown=true' && { sh input keyevent KEYCODE_BACK; sleep 1; }; return 0; }
+find() { for _ in 1 2 3 4 5 6 7; do XML=$(ui 1); has "$XML" "$1" && return 0; keyboard_away; swipe_up; done; return 1; }
 data() { sh run-as $PKG cat files/plants.json 2>/dev/null; }
 start() { sh am start -W -n $PKG/.MainActivity >/dev/null; }
 restart() { sh am force-stop $PKG; start; }
@@ -110,7 +110,7 @@ tap content-desc "Search the plant guide"; sleep 1
 adb shell input text "fern"
 keyboard_away
 tap content-desc "Boston fern, also called[^\"]*"
-keyboard_away
+sleep 2; keyboard_away
 tap_text "Kitchen"
 tap_text "Save plant"
 sleep 2; top; XML=$(ui 1)

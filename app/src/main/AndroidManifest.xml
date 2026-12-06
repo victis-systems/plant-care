@@ -23,7 +23,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".AddActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
-        <activity android:name=".EditActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".EditActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden"/>
         <activity android:name=".PlantActivity" android:exported="false"/>
         <activity android:name=".LightActivity" android:exported="false" android:screenOrientation="portrait"/>
         <activity android:name=".TripActivity" android:exported="false"/>
