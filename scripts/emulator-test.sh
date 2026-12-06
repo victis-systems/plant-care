@@ -83,7 +83,7 @@ shot 01-first-start
 # 4. Add a pothos from the guide, watered today, in the kitchen
 tap_text "Add a plant"
 XML=$(ui 2)
-if has "$XML" 'content-desc="Boston fern, also called'; then pass "4 guide list shows"; else fail "4 guide list shows"; seen "$XML"; fi
+if has "$XML" 'content-desc="African violet, also called'; then pass "4 guide list shows"; else fail "4 guide list shows"; seen "$XML"; fi
 tap content-desc "Search the plant guide"; sleep 1
 adb shell input text "devil"
 XML=$(ui 2)
@@ -92,10 +92,10 @@ shot 02-search
 tap content-desc "Pothos, also called[^\"]*"
 XML=$(ui 2)
 if has "$XML" 'text="New plant"' && has "$XML" 'Poisonous to cats and dogs'; then pass "4c guide fills in the plant, with pet warning"; else fail "4c new plant screen"; seen "$XML"; fi
-if has "$XML" 'Water every … in spring and summer: 7 days' || has "$XML" 'text="7 days"'; then pass "4d schedule filled from the guide"; else fail "4d schedule filled"; seen "$XML"; fi
 shot 03-new-plant
 keyboard_away
 tap_text "Kitchen"
+if find 'text="7 days"'; then pass "4d schedule filled from the guide"; else fail "4d schedule filled"; seen "$XML"; fi
 tap_text "Today"
 tap_text "Save plant"
 sleep 2; top
@@ -108,6 +108,7 @@ top
 tap_text "Add a plant"
 tap content-desc "Search the plant guide"; sleep 1
 adb shell input text "fern"
+keyboard_away
 tap content-desc "Boston fern, also called[^\"]*"
 keyboard_away
 tap_text "Kitchen"
@@ -175,7 +176,7 @@ shot 06-after-answers
 top
 tap text "Pothos .{1,2} Kitchen[^\"]*"
 XML=$(ui 2)
-if has "$XML" 'text="Pothos"' && has "$XML" 'Poisonous to cats and dogs if chewed' && has "$XML" 'Water every 1?[0-9] days now'; then pass "10 plant page"; else fail "10 plant page"; seen "$XML"; fi
+if has "$XML" 'text="Pothos"' && has "$XML" 'Water every 1?[0-9] days now' && find 'Poisonous to cats and dogs if chewed'; then pass "10 plant page"; else fail "10 plant page"; seen "$XML"; fi
 shot 07-plant
 tap_text "Check the light here"
 XML=$(ui 2)
@@ -221,8 +222,8 @@ if has "$XML" 'text="Remind me at [^"]+"'; then pass "12b settings show the remi
 shot 10-settings
 tap_text "Send a test reminder now"
 sleep 2
-N=$(sh dumpsys notification --noredact | grep -A 30 "pkg=$PKG" | head -60)
-if grep -qE 'need care today|Test reminder' <<<"$N"; then pass "12c reminder notification posted"; else fail "12c reminder notification"; echo "$N" | head -20; fi
+N=$(sh dumpsys notification --noredact | grep -A 120 "pkg=$PKG" | head -160)
+if grep -qE 'needs? care today|Test reminder' <<<"$N"; then pass "12c reminder notification posted"; else fail "12c reminder notification"; grep -E 'android\.(title|text)' <<<"$N" | head -5; fi
 sh input keyevent KEYCODE_BACK; sleep 1
 
 # 13. Kept after a restart

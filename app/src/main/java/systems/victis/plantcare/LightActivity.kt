@@ -62,13 +62,18 @@ class LightActivity : Activity(), SensorEventListener {
 
     override fun onSensorChanged(event: SensorEvent) {
         val v = smooth.add(event.values.firstOrNull() ?: return, android.os.SystemClock.elapsedRealtime())
-        lux.text = NumberFormat.getIntegerInstance().format(v.toLong()) + " lux"
-        meaning.text = LightCheck.describe(v)
+        // Only touch the screen when something shown changes: redrawing on every sensor event keeps
+        // the screen busy, which wastes battery and stops screen readers from settling.
+        set(lux, NumberFormat.getIntegerInstance().format(v.toLong()) + " lux")
+        set(meaning, LightCheck.describe(v))
         val n = need ?: return
         val vt = verdict ?: return
-        vt.text = LightCheck.advice(v, n)
-        vt.setTextColor(if (LightCheck.verdict(v, n) == LightCheck.Verdict.GOOD) ui.accent else ui.warn)
+        set(vt, LightCheck.advice(v, n))
+        val colour = if (LightCheck.verdict(v, n) == LightCheck.Verdict.GOOD) ui.accent else ui.warn
+        if (vt.currentTextColor != colour) vt.setTextColor(colour)
     }
+
+    private fun set(t: TextView, s: String) { if (t.text.toString() != s) t.text = s }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }
