@@ -68,7 +68,7 @@ class Ui(private val a: Activity) {
         LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = px(top) }
 
     fun heading(parent: ViewGroup, t: String, size: Float = 24f): TextView = TextView(a).apply {
-        text = t; textSize = size; setTypeface(typeface, Typeface.BOLD); setTextColor(this@Ui.text)
+        text = t; textSize = size; setTypeface(typeface, Typeface.BOLD); setTextColor(this@Ui.ink)
         isFocusable = false
         accessibilityHeading()
         parent.addView(this, lp(22))
