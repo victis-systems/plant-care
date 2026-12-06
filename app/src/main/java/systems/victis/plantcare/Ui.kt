@@ -26,7 +26,7 @@ class Ui(private val a: Activity) {
     fun px(v: Int): Int = (v * dp).toInt()
     private fun c(id: Int) = a.getColor(id)
 
-    val text get() = c(R.color.text)
+    val ink get() = c(R.color.text)
     val muted get() = c(R.color.muted)
     val accent get() = c(R.color.accent)
     val onAccent get() = c(R.color.on_accent)
@@ -76,7 +76,7 @@ class Ui(private val a: Activity) {
 
     private fun TextView.accessibilityHeading() { if (Build.VERSION.SDK_INT >= 28) isAccessibilityHeading = true }
 
-    fun label(parent: ViewGroup, t: String, size: Float = 20f, color: Int = text, top: Int = 8): TextView = TextView(a).apply {
+    fun label(parent: ViewGroup, t: String, size: Float = 20f, color: Int = ink, top: Int = 8): TextView = TextView(a).apply {
         text = t; textSize = size; setTextColor(color); setLineSpacing(0f, 1.1f)
         parent.addView(this, lp(top))
     }
@@ -101,7 +101,7 @@ class Ui(private val a: Activity) {
 
     /** A second action: outlined, quieter. */
     fun quiet(parent: ViewGroup, t: String, onClick: () -> Unit): Button = Button(a).apply {
-        text = t; style(card, text, stroke = muted); setOnClickListener { onClick() }
+        text = t; style(card, ink, stroke = muted); setOnClickListener { onClick() }
         parent.addView(this, lp(12))
     }
 
@@ -133,7 +133,7 @@ class Ui(private val a: Activity) {
     }
 
     fun field(parent: ViewGroup, hint: String, value: String = "", multi: Boolean = false): EditText = EditText(a).apply {
-        setText(value); this.hint = hint; textSize = 20f; setTextColor(text); setHintTextColor(muted)
+        setText(value); this.hint = hint; textSize = 20f; setTextColor(ink); setHintTextColor(muted)
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or (if (multi) InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0)
         if (!multi) isSingleLine = true
         minHeight = px(56)
@@ -146,7 +146,7 @@ class Ui(private val a: Activity) {
         val r = row(parent, 6)
         var v = start
         val value = TextView(a).apply {
-            textSize = 22f; setTypeface(typeface, Typeface.BOLD); setTextColor(text); gravity = Gravity.CENTER
+            textSize = 22f; setTypeface(typeface, Typeface.BOLD); setTextColor(ink); gravity = Gravity.CENTER
         }
         fun show() { value.text = unit(v); value.contentDescription = "$title: ${unit(v)}" }
         val minus = quiet(r, "−") { val nv = (v - step).coerceAtLeast(min); if (nv != v) { v = nv; show(); onChange(v) } }

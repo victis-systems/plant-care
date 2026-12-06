@@ -71,7 +71,7 @@ class PlantActivity : Activity() {
             ui.heading(col, "About ${sp.name.lowercase(Locale.getDefault())}")
             val c = ui.card(col, 8)
             ui.label(c, sp.light.label, 19f)
-            ui.label(c, Guide.petsLine(sp.pets), 19f, color = if (sp.pets == false) ui.warn else ui.text)
+            ui.label(c, Guide.petsLine(sp.pets), 19f, color = if (sp.pets == false) ui.warn else ui.ink)
             if (sp.humid) ui.label(c, "Likes humid air", 19f)
             ui.muted(c, sp.tip)
             ui.muted(c, "General guidance. Your home, pot and season matter more: check the soil before you water.", 16f)
