@@ -205,8 +205,11 @@ shot 09-trip
 if tap_text "Send the list to a plant sitter"; then
   XML=$(ui 3)
   FOCUS=$(sh dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2)
-  if grep -qiE 'chooser|resolver|intentresolver' <<<"$FOCUS" || has "$XML" 'Send the plant list|Copy|Messages|Bluetooth'; then pass "11b sitter list opens the share sheet"; else fail "11b share sheet"; seen "$XML"; fi
-  sh input keyevent KEYCODE_BACK; sleep 1
+  # With only one app that can take the list, older Android skips the chooser and opens that app.
+  if grep -qiE 'chooser|resolver|intentresolver' <<<"$FOCUS" || has "$XML" 'Send the plant list|Copy|Bluetooth'; then pass "11b sitter list opens the share sheet"
+  elif [ -n "$FOCUS" ] && ! grep -q "$PKG" <<<"$FOCUS"; then pass "11b sitter list handed to the only app that takes it"
+  else fail "11b share sheet"; seen "$XML"; fi
+  for _ in 1 2 3; do sh dumpsys window | grep -E 'mCurrentFocus' | grep -q "$PKG" && break; sh input keyevent KEYCODE_BACK; sleep 1; done
 else
   skip "11b no plant needs a sitter on this trip"
 fi
