@@ -51,7 +51,8 @@ jobs:
   emulator:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # A full run takes about 10 minutes; the cap keeps a stuck emulator from using up minutes.
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -79,7 +80,7 @@ jobs:
           target: default
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          emulator-options: -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
           script: ./scripts/emulator-test.sh "$(find apk -name app-debug.apk | head -1)" emulator-test-output-${{ matrix.api-level }}
 
       - name: Save screenshots

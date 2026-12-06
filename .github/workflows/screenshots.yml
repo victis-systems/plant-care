@@ -41,7 +41,7 @@ jobs:
           target: default
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          emulator-options: -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
           script: ./scripts/emulator-test.sh app/build/outputs/apk/debug/app-debug.apk shots
 
       - name: Save to the ci-screenshots branch
