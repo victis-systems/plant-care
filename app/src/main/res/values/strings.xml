@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Working name; Derek picks the real one. -->
-    <string name="app_name">Plant Care</string>
+    <string name="app_name">Plant Care Life</string>
 </resources>

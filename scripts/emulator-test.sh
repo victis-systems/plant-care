@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Emulator check for Plant Care. Needs a running emulator (or any adb device) and a debug APK.
+# Emulator check for Plant Care Life. Needs a running emulator (or any adb device) and a debug APK.
 # Silent: run the emulator with -no-audio; this script also turns every volume to 0.
 #
 #   ./scripts/emulator-test.sh [path/to/app-debug.apk] [output folder]
