@@ -1,4 +1,4 @@
-# Plant Care (working name)
+# Plant Care Life
 
 Houseplant care reminders for Android that follow the seasons, learn from when you actually water, and work with no internet at all.
 
@@ -16,7 +16,7 @@ Houseplant care reminders for Android that follow the seasons, learn from when y
 
 ## Privacy and permissions
 
-No internet permission, no account, no ads, no trackers, no Google libraries or services. Everything stays on the phone.
+No internet permission, no account, no ads, no trackers, no Google libraries or services. Everything stays on the phone: cloud backup and phone-to-phone copying are off, and moving to a new phone uses the app's own backup file.
 
 - `POST_NOTIFICATIONS`: the daily reminder.
 - `RECEIVE_BOOT_COMPLETED`: put the reminder back after a restart.

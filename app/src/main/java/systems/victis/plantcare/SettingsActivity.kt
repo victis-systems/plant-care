@@ -68,7 +68,7 @@ class SettingsActivity : Activity() {
         ui.muted(col, "Save your plants to a file you keep, for a new phone or just in case. Photos stay on this phone.")
         ui.button(col, "Save a backup file") {
             val i = Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json")
-                .putExtra(Intent.EXTRA_TITLE, "plants-backup-${LocalDate.now()}.json")
+                .putExtra(Intent.EXTRA_TITLE, "plant-care-life-backup-${LocalDate.now()}.json")
             launch(i, SAVE)
         }
         ui.quiet(col, "Restore from a backup file") {
@@ -77,7 +77,7 @@ class SettingsActivity : Activity() {
 
         ui.heading(col, "About")
         val version = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "" }
-        ui.muted(col, "Plant Care $version. Free and open source (Apache-2.0).")
+        ui.muted(col, "Plant Care Life $version. Free and open source (Apache-2.0).")
         ui.muted(col, "No internet permission, no accounts, no ads, no tracking. Your plants stay on this phone.")
         ui.muted(col, "The plant guide gives general starting points, not expert advice. Check the soil before you water, and check with a vet if a pet chews a plant.")
     }
