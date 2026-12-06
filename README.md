@@ -1,0 +1,36 @@
+# Plant Care (working name)
+
+Houseplant care reminders for Android that follow the seasons, learn from when you actually water, and work with no internet at all.
+
+## What it does
+
+- **Plant guide:** 49 common houseplants, searchable by any of their names, fill in watering, light, humidity, feeding and pet safety.
+- **Seasons:** each plant has a summer and a winter watering schedule; the app moves between them by month, for your hemisphere. Feeding can rest in winter.
+- **Learning:** after a few waterings, if your real rhythm differs from the schedule, it suggests a better one.
+- **Still wet:** snoozes a watering for a couple of days. Undo for mistaken taps.
+- **One daily reminder** listing everything due, at a time you choose. Water a whole room with one tap.
+- **Light meter:** reads the phone's light sensor and says whether the spot suits the plant.
+- **Going away:** what to water before you leave, a list for a plant sitter to send by any app, reminders paused while away.
+- **Photos, backup and restore** (backup is a JSON file you save where you like; photos are not included).
+- Big buttons, dark mode, screen reader labels.
+
+## Privacy and permissions
+
+No internet permission, no account, no ads, no trackers, no Google libraries or services. Everything stays on the phone.
+
+- `POST_NOTIFICATIONS`: the daily reminder.
+- `RECEIVE_BOOT_COMPLETED`: put the reminder back after a restart.
+
+## Building
+
+Kotlin, Android framework only (no AndroidX or other libraries). minSdk 26, target 35.
+
+```
+./gradlew assembleDebug testDebugUnitTest
+```
+
+The emulator check (`scripts/emulator-test.sh`) runs silently in GitHub Actions on pull requests to main, on Android 8 and Android 14.
+
+## License
+
+Apache-2.0. The plant guide was written for this app; it is general guidance, not expert advice.
