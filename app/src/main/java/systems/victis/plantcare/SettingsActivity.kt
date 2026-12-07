@@ -78,7 +78,10 @@ class SettingsActivity : Activity() {
         ui.heading(col, "About")
         val version = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "" }
         ui.muted(col, "Plant Care Life $version. Free and open source (Apache-2.0).")
-        ui.muted(col, "No internet permission, no accounts, no ads, no tracking. Your plants stay on this phone.")
+        ui.muted(col, "No accounts, no ads, no tracking. Your plants stay on this phone.")
+        ui.muted(col, "The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone.")
+        ui.muted(col, "Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send.")
+        ui.quiet(col, "Report a bug") { systems.victis.reportbug.BugReport.open(this) }
         ui.muted(col, "The plant guide gives general starting points, not expert advice. Check the soil before you water, and check with a vet if a pet chews a plant.")
     }
 

@@ -69,10 +69,11 @@ echo "Device date $DAY (day $TODAY)"
 # 1. Install
 if adb install -r -g "$APK" >/dev/null; then pass "1 installs"; else fail "1 installs"; echo "Can't go on without the app."; exit 1; fi
 
-# 2. Only notifications and restart; no internet
+# 2. Only notifications and restart, plus the optional internet and network state used only by Report a bug.
+# Derek, 2026-12-07: "add the internet permission and say internet permission is optional for all these apps. It only is ever needed for you to send us a bug report".
 PERMS=$(sh dumpsys package $PKG | sed -n '/requested permissions:/,/install permissions:/p')
-EXTRA=$(grep -o 'android.permission.[A-Z_]*' <<<"$PERMS" | sort -u | grep -v -x -E 'android.permission.(POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED)' || true)
-if [ -z "$EXTRA" ]; then pass "2 asks only for notifications and restart (no internet)"; else fail "2 unexpected permissions: $EXTRA"; fi
+EXTRA=$(grep -o 'android.permission.[A-Z_]*' <<<"$PERMS" | sort -u | grep -v -x -E 'android.permission.(POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED|INTERNET|ACCESS_NETWORK_STATE)' || true)
+if [ -z "$EXTRA" ]; then pass "2 asks only for notifications, restart and the bug report's internet"; else fail "2 unexpected permissions: $EXTRA"; fi
 
 # 3. First start
 start

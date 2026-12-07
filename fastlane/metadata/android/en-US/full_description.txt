@@ -22,7 +22,10 @@ Enter your trip dates. The app tells you what to water before you leave, makes a
 Add a photo to each plant. Save a backup file and restore it on a new phone. Big buttons, dark mode and screen reader labels.
 
 <b>Permissions</b>
-Notifications, for the daily reminder. Run at startup, so reminders come back after the phone restarts. Nothing else. No internet permission at all.
+Notifications, for the daily reminder. Run at startup, so reminders come back after the phone restarts. Internet and network state, for Report a bug only. The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone.
+
+<b>NON-FREE NETWORK SERVICES</b>
+Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send. The bug intake's code is private.
 
 <b>WHAT MAKES IT DIFFERENT</b>
-Based on a search of F-Droid's public library on 12/6/2026, we found no other plant reminder app that pairs a built-in houseplant guide with watering that changes with the seasons, learns from when you actually water, checks light with the phone's sensor, and plans for trips with a list for a plant sitter. No data collected, no account, no tracking, no Google services, no internet permission.
+Based on a search of F-Droid's public library on 12/6/2026, we found no other plant reminder app that pairs a built-in houseplant guide with watering that changes with the seasons, learns from when you actually water, checks light with the phone's sensor, and plans for trips with a list for a plant sitter. No data collected, no account, no tracking, no Google services, and the internet is used only to send a bug report you write.

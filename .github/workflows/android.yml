@@ -1,5 +1,5 @@
 # Builds the debug and release APKs, runs the logic tests, checks the app asks only for notifications
-# and run-at-startup (and never the internet), then runs the emulator check (scripts/emulator-test.sh) on two Android versions,
+# and run-at-startup (plus the optional internet used only by Report a bug), then runs the emulator check (scripts/emulator-test.sh) on two Android versions,
 # silent (no audio, no window). Nothing here signs, uploads to a store or uses any secret.
 name: Android build and emulator check
 
@@ -37,7 +37,8 @@ jobs:
         run: |
           AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
           "$AAPT2" dump permissions app/build/outputs/apk/debug/app-debug.apk | tee permissions.txt
-          EXTRA=$(grep -o "android.permission.[A-Z_]*" permissions.txt | sort -u | grep -v -x -E "android.permission.(POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED)" || true)
+          # Internet and network state are for Report a bug only. Derek, 2026-12-07: "add the internet permission and say internet permission is optional for all these apps. It only is ever needed for you to send us a bug report".
+          EXTRA=$(grep -o "android.permission.[A-Z_]*" permissions.txt | sort -u | grep -v -x -E "android.permission.(POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED|INTERNET|ACCESS_NETWORK_STATE)" || true)
           if [ -n "$EXTRA" ]; then echo "::error::Unexpected permissions: $EXTRA"; exit 1; fi
           # Phone only: no cloud backup and no copying to a new phone.
           "$AAPT2" dump xmltree --file AndroidManifest.xml app/build/outputs/apk/debug/app-debug.apk > manifest.txt

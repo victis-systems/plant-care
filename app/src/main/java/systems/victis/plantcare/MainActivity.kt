@@ -17,6 +17,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         ui = Ui(this)
+        systems.victis.reportbug.BugReport.configure(this, "plant-care", "Plant Care Life")
         Reminders.channel(this)
         Reminders.schedule(this)
     }
