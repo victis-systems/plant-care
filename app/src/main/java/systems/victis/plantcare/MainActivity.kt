@@ -6,7 +6,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
 import android.widget.LinearLayout
+import systems.victis.credit.VictisCredit
 
 /** Today: what needs care now, grouped by room, with one-tap answers. Then what's coming and every plant. */
 class MainActivity : Activity() {
@@ -61,6 +64,7 @@ class MainActivity : Activity() {
             ui.button(c, "Add a plant") { open(AddActivity::class.java) }
             ui.quiet(col, "Light meter") { open(LightActivity::class.java) }
             ui.quiet(col, "Settings and backup") { open(SettingsActivity::class.java) }
+            credit(col)
             return
         }
 
@@ -135,6 +139,13 @@ class MainActivity : Activity() {
         ui.quiet(col, "Light meter") { open(LightActivity::class.java) }
         ui.quiet(col, "Going away") { open(TripActivity::class.java) }
         ui.quiet(col, "Settings and backup") { open(SettingsActivity::class.java) }
+        credit(col)
+    }
+
+    /** "Created by Victis Systems", small and quiet at the very bottom of the screen; a tap opens victis.systems. */
+    private fun credit(col: LinearLayout) {
+        col.addView(View(this), LinearLayout.LayoutParams(1, 0, 1f))
+        col.addView(VictisCredit.line(this, ui.muted), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = ui.px(20) })
     }
 
     private fun job(col: LinearLayout, j: Job, today: Long, s: Settings) {
