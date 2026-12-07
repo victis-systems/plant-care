@@ -25,7 +25,7 @@ No account, no ads, no trackers, no Google libraries or services. The internet p
 
 ## Building
 
-Kotlin, Android framework only (no AndroidX or other libraries). minSdk 26, target 35.
+Kotlin, Android framework only (no AndroidX or other libraries). minSdk 26, target 35. Text is in the Inter font (SIL Open Font License 1.1), shipped in the app in `app/src/main/res/font/` and set in the theme, so nothing is drawn in the phone's Google font.
 
 ```
 ./gradlew assembleDebug testDebugUnitTest

@@ -19,7 +19,7 @@ import android.widget.TextView
 
 /**
  * Builds screens in code: big buttons, big text, plain words. Colours come from res/values(-night),
- * so the app follows the phone's light or dark mode. System font only.
+ * so the app follows the phone's light or dark mode. Text is in Inter, shipped in the app and set in the theme.
  */
 class Ui(private val a: Activity) {
     private val dp = a.resources.displayMetrics.density

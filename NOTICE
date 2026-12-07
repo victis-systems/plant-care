@@ -3,3 +3,6 @@ Copyright 2026 Victis Systems
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 The built-in plant guide was written for this app.
+
+The Inter font (app/src/main/res/font, Inter 4.1 by Rasmus Andersson and the Inter Project Authors) is under the
+SIL Open Font License 1.1 (app/src/main/assets/fonts/LICENSE-Inter.txt). It ships inside the app; nothing is downloaded.
