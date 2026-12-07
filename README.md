@@ -34,3 +34,5 @@ The emulator check (`scripts/emulator-test.sh`) runs silently in GitHub Actions 
 ## License
 
 Apache-2.0. The plant guide was written for this app; it is general guidance, not expert advice.
+
+Note: possible F-Droid upload.
