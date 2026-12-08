@@ -26,6 +26,7 @@ Notifications, for the daily reminder. Run at startup, so reminders come back af
 
 <b>NON-FREE NETWORK SERVICES</b>
 Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send. The bug intake's code is private.
+Questions about privacy: victis.systems@gmail.com
 
 <b>WHAT MAKES IT DIFFERENT</b>
 Based on a search of F-Droid's public library on 12/6/2026, we found no other plant reminder app that pairs a built-in houseplant guide with watering that changes with the seasons, learns from when you actually water, checks light with the phone's sensor, and plans for trips with a list for a plant sitter. No data collected, no account, no tracking, no Google services, and the internet is used only to send a bug report you write.
