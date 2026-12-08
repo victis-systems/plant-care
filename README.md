@@ -18,6 +18,8 @@ Houseplant care reminders for Android that follow the seasons, learn from when y
 
 No account, no ads, no trackers, no Google libraries or services. The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone. Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send. Everything stays on the phone: cloud backup and phone-to-phone copying are off, and moving to a new phone uses the app's own backup file.
 
+Delete protection: an optional PIN before anything is deleted, and Recently deleted keeps what you delete for 30 days, on this phone only.
+
 Questions about privacy: victis.systems@gmail.com
 
 - `POST_NOTIFICATIONS`: the daily reminder.

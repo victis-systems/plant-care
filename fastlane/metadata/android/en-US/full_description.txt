@@ -24,6 +24,8 @@ Add a photo to each plant. Save a backup file and restore it on a new phone. Big
 <b>Permissions</b>
 Notifications, for the daily reminder. Run at startup, so reminders come back after the phone restarts. Internet and network state, for Report a bug only. The internet permission is optional and is only ever used to send a bug report you write. Nothing else in the app goes online, and your data stays on your phone.
 
+Delete protection: an optional PIN before anything is deleted, and Recently deleted keeps what you delete for 30 days, on this phone only.
+
 <b>NON-FREE NETWORK SERVICES</b>
 Report a bug sends your words, the app version and the Android version to the Victis bug intake (bugs.victis.systems), only when you tap Send. The bug intake's code is private.
 Questions about privacy: victis.systems@gmail.com

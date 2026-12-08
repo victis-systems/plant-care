@@ -76,7 +76,11 @@ class TripActivity : Activity() {
             Store.saveSettings(this, Store.settings(this).copy(quietOnTrip = !s.quietOnTrip)); build()
         }
         ui.quiet(col, "Clear the trip") {
-            Store.saveSettings(this, Store.settings(this).copy(tripFrom = null, tripTo = null)); build()
+            val t = Store.settings(this)
+            val days = listOfNotNull(t.tripFrom, t.tripTo).joinToString(" to ") { Trip.day(it) }
+            Deletes.guard(this, "the trip", "trip", "Trip" + (if (days.isNotEmpty()) ": $days" else ""), Deletes.tripJson(t.tripFrom, t.tripTo)) {
+                Store.saveSettings(this, Store.settings(this).copy(tripFrom = null, tripTo = null)); build()
+            }
         }
     }
 }

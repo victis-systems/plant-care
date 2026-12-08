@@ -21,6 +21,8 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         ui = Ui(this)
         systems.victis.reportbug.BugReport.configure(this, "plant-care", "Plant Care Life")
+        Deletes.setUp(this)
+        Deletes.sweep(this)
         Reminders.channel(this)
         Reminders.schedule(this)
     }

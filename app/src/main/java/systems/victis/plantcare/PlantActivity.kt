@@ -114,7 +114,12 @@ class PlantActivity : Activity() {
             AlertDialog.Builder(this)
                 .setTitle("Delete ${p.name}?")
                 .setMessage("Its schedule, history and photo will be removed from this phone.")
-                .setPositiveButton("Delete") { _, _ -> Store.delete(this, p.id); finish() }
+                .setPositiveButton("Delete") { _, _ ->
+                    Deletes.guard(this, p.name + ", its schedule, history and photo", "plant", "Plant: ${p.name}" + (if (p.room.isNotBlank()) " (${p.room})" else ""), Codec.encode(listOf(p))) {
+                        p.photo?.let { Deletes.binPhoto(this, it) } // kept for Recently deleted, not deleted
+                        Store.delete(this, p.id); finish()
+                    }
+                }
                 .setNegativeButton("Keep it", null)
                 .show()
         }.setTextColor(ui.warn)
@@ -127,8 +132,15 @@ class PlantActivity : Activity() {
         val uri = data?.data ?: return
         val name = Photos.import(this, uri, id)
         if (name == null) { Toast.makeText(this, "Couldn't read that picture.", Toast.LENGTH_LONG).show(); return }
-        Store.update(this, id) { p -> p.photo?.let { Photos.delete(this, it) }; p.copy(photo = name) }
-        build()
+        val p = Store.plant(this, id) ?: return
+        val old = p.photo
+        if (old == null || Photos.file(this, old)?.exists() != true) { Store.update(this, id) { it.copy(photo = name) }; build(); return }
+        // The old photo goes to Recently deleted; if the PIN isn't given, the picture just picked is dropped instead.
+        Deletes.guard(this, "the old photo of ${p.name}", "photo", "Photo: ${p.name}", Deletes.photoJson(p, old), onNo = { Photos.delete(this, name) }) {
+            Deletes.binPhoto(this, old)
+            Store.update(this, id) { it.copy(photo = name) }
+            build()
+        }
     }
 
     companion object { private const val PICK_PHOTO = 7 }
