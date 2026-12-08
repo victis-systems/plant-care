@@ -25,7 +25,7 @@ object Deletes {
 
     /** Called in every screen that deletes or shows Recently deleted. A screen Android brings back on its own still has the kit ready. */
     fun setUp(a: Activity) {
-        DeleteGuard.configure(a, APP)
+        DeleteGuard.configure(a, APP, typeface = a.resources.getFont(R.font.inter))
         val app = a.applicationContext
         DeleteGuard.setRestorer { item -> restore(app, item) }
     }
