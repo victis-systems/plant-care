@@ -39,19 +39,31 @@ class EditActivity : Activity() {
             ui.rowButtons(col, *pair.map { r -> r to { room.setText(r); room.setSelection(r.length) } }.toTypedArray(), primaryFirst = false)
         }
 
-        ui.stepper(col, "Water every … in spring and summer", summer, 1, Plant.MAX_DAYS, 1, ::days) { summer = it }
-        ui.stepper(col, "Water every … in autumn and winter", winter, 1, Plant.MAX_DAYS, 1, ::days) { winter = it }
+        ui.stepper(col, "Water every (spring and summer)", summer, 1, Plant.MAX_DAYS, 1, ::days) { summer = it }
+        ui.stepper(col, "Water every (autumn and winter)", winter, 1, Plant.MAX_DAYS, 1, ::days) { winter = it }
         if (sp == null && existing == null) ui.muted(col, "Not sure? Most leafy plants like water when the top inch of soil feels dry, about once a week.")
 
-        fun careStepper(care: Care, title: String, step: Int, max: Int) {
-            ui.stepper(col, title, every[care] ?: 0, 0, max, step, { if (it == 0) "Off" else days(it) }) { every[care] = it }
+        fun careStepper(parent: android.view.ViewGroup, care: Care, title: String, step: Int, max: Int) {
+            ui.stepper(parent, title, every[care] ?: 0, 0, max, step, { if (it == 0) "Off" else days(it) }) { every[care] = it }
         }
-        careStepper(Care.FEED, "Feed every … (rests in winter)", 7, 180)
-        careStepper(Care.MIST, "Mist every …" + if (sp?.humid == true) " (it likes humid air)" else "", 1, 30)
-        careStepper(Care.ROTATE, "Turn the pot every …", 7, 90)
-        careStepper(Care.CLEAN, "Wipe the leaves every …", 7, 180)
-        careStepper(Care.PRUNE, "Trim every …", 30, 365)
-        careStepper(Care.REPOT, "Check pot size every …", 30, 730)
+        careStepper(col, Care.FEED, "Feed every (rests in winter)", 7, 180)
+        // The jobs most plants do without are folded away, so Save is not a long scroll down. They open by themselves when one is in use.
+        val extras = listOf(Care.MIST, Care.ROTATE, Care.CLEAN, Care.PRUNE, Care.REPOT)
+        val more = android.widget.LinearLayout(this).apply { orientation = android.widget.LinearLayout.VERTICAL }
+        var open = sp?.humid == true || extras.any { (every[it] ?: 0) > 0 }
+        lateinit var moreBtn: Button
+        fun showMore() {
+            more.visibility = if (open) android.view.View.VISIBLE else android.view.View.GONE
+            moreBtn.text = if (open) "Hide the extra care jobs" else "More care jobs (misting, trimming and others)"
+        }
+        moreBtn = ui.quiet(col, "") { open = !open; showMore() }
+        col.addView(more)
+        careStepper(more, Care.MIST, "Mist every" + if (sp?.humid == true) " (it likes humid air)" else "", 1, 30)
+        careStepper(more, Care.ROTATE, "Turn the pot every", 7, 90)
+        careStepper(more, Care.CLEAN, "Wipe the leaves every", 7, 180)
+        careStepper(more, Care.PRUNE, "Trim every", 30, 365)
+        careStepper(more, Care.REPOT, "Check pot size every", 30, 730)
+        showMore()
 
         if (existing == null) {
             ui.label(col, "When did you last water it?", 19f, top = 18)

@@ -15,7 +15,7 @@ import systems.victis.credit.VictisCredit
 class MainActivity : Activity() {
     private lateinit var ui: Ui
     /** The last answer given on this screen, so it can be undone. */
-    private var undo: Pair<String, String>? = null
+    private var undo: Pair<List<String>, String>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,14 +30,16 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         build()
-        askForNotifications()
     }
 
-    private fun askForNotifications() {
-        if (Build.VERSION.SDK_INT < 33 || Store.plants(this).isEmpty() || Store.flag(this, "askedNotify")) return
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
-        Store.setFlag(this, "askedNotify")
-        requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+    /** True until the person has answered once: the card that explains reminders, shown before the phone's own question. */
+    private fun shouldOfferReminders(): Boolean =
+        Build.VERSION.SDK_INT >= 33 && !Store.flag(this, "askedNotify") &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+
+    @Deprecated("Framework callback")
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        build()
     }
 
     private fun open(cls: Class<*>, id: String? = null) {
@@ -46,7 +48,7 @@ class MainActivity : Activity() {
 
     private fun answer(id: String, what: String, undoable: Boolean = true, f: (Plant) -> Plant) {
         Store.update(this, id, f)
-        undo = if (undoable) id to what else null
+        undo = if (undoable) listOf(id) to what else null
         if (Schedule.dueNow(Store.plants(this), Store.today(), Store.settings(this)).isEmpty()) Reminders.clear(this)
         val y = ui.scroll.scrollY
         build()
@@ -70,9 +72,19 @@ class MainActivity : Activity() {
             return
         }
 
-        undo?.let { (id, what) ->
+        if (shouldOfferReminders()) {
+            val c = ui.card(col, highlight = true)
+            ui.label(c, "Get a reminder when plants need water?", 20f)
+            ui.muted(c, "A notice shows on this phone on days when something is due. Next, your phone asks if that is allowed.")
+            ui.rowButtons(c,
+                "Allow notices" to { Store.setFlag(this, "askedNotify"); requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1) },
+                "Not now" to { Store.setFlag(this, "askedNotify"); build() },
+            )
+        }
+
+        undo?.let { (ids, what) ->
             ui.quiet(col, "Undo: $what") {
-                Store.update(this, id) { Schedule.undoLast(it) }
+                ids.forEach { id -> Store.update(this, id) { Schedule.undoLast(it) } }
                 undo = null
                 build()
             }
@@ -107,7 +119,7 @@ class MainActivity : Activity() {
                 ui.button(col, "Water all ${water.size} in $room") {
                     val ids = water.map { it.plant.id }.toSet()
                     Store.save(this, Store.plants(this).map { if (it.id in ids) Schedule.done(it, Care.WATER, today) else it })
-                    undo = null
+                    undo = ids.toList() to "watered ${ids.size} in $room"
                     if (Schedule.dueNow(Store.plants(this), today, s).isEmpty()) Reminders.clear(this)
                     build()
                 }
@@ -154,7 +166,11 @@ class MainActivity : Activity() {
         val c = ui.card(col, 8)
         val p = j.plant
         val late = j.lateBy(today)
-        ui.label(c, p.name, 21f).apply { setOnClickListener { open(PlantActivity::class.java, p.id) } }
+        ui.label(c, p.name, 21f).apply {
+            minHeight = ui.px(48); gravity = android.view.Gravity.CENTER_VERTICAL
+            contentDescription = "${p.name}. Tap to open."
+            setOnClickListener { open(PlantActivity::class.java, p.id) }
+        }
         ui.muted(c, j.care.label + when {
             late <= 0 -> " today"
             late == 1L -> " · 1 day late"
